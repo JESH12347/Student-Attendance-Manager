@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch App",
+            "type": "java",
+            "name": "Launch current file",
+            "request": "launch",
+            "mainClass": "App",
+            "preLaunchTask": "java: build",
+            "console": "integratedTerminal",
+            "args": ""
+        }
+    ]
+}

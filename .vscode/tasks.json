@@ -1,0 +1,70 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build and Run Student Attendance Manager",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "cd '${workspaceFolder}'; javac --module-path lib\\javafx-sdk-25.0.1\\lib --add-modules javafx.controls,javafx.fxml -cp 'lib\\mysql-connector-j-9.5.0.jar' src\\*.java -d bin; java --module-path lib\\javafx-sdk-25.0.1\\lib --add-modules javafx.controls,javafx.fxml --enable-native-access=javafx.graphics -cp 'lib\\mysql-connector-j-9.5.0.jar;bin' App"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "showReuseMessage": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Compile Only",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "cd '${workspaceFolder}'; javac -cp 'lib\\mysql-connector-j-9.5.0.jar' src\\*.java -d bin; Write-Host 'Compilation Complete!'"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Run Application",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "cd '${workspaceFolder}'; java -cp 'lib\\mysql-connector-j-9.5.0.jar;bin' App"
+      ],
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
